@@ -116,9 +116,19 @@ export default function ArticleDetailPage({
 
   return (
     <main className="max-w-3xl mx-auto px-8 py-10">
-      <Link href="/articles" className="text-blue-600 underline text-sm">
-        ← Back to articles
-      </Link>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <Link href="/articles" className="text-blue-600 underline">
+          ← All articles
+        </Link>
+        {article.series && (
+          <Link
+            href={`/series/${article.series.id}`}
+            className="text-blue-600 underline"
+          >
+            ← Back to series: {article.series.name}
+          </Link>
+        )}
+      </div>
 
       <div className="mt-4 bg-white border rounded-lg p-6">
         <h1 className="text-2xl font-bold mb-2">{article.title}</h1>
